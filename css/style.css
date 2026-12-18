@@ -1,4 +1,4 @@
- b/* Milla Cestas | style.css — presentes de luxo, mobile first */
+ /* Milla Cestas | style.css — presentes de luxo, mobile first */
 @font-face{font-family:"Disp Fallback";src:local("Georgia"),local("Times New Roman");size-adjust:92%}
 @font-face{font-family:"Inter Fallback";src:local("Arial"),local("Helvetica"),local("Roboto");size-adjust:104%}
 :root{
@@ -67,14 +67,14 @@ ul,ol{list-style:none}
 }
 .rv-img img{image-rendering:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 
-/* Entrada: logo sempre em UMA linha, centralizado, sem animar o espaçamento */
+/* Entrada: logo em UMA linha, centralizado, revelado da esquerda p/ direita (MILLA, depois CESTAS) */
 .loader{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--navy);color:#f8eee2;transition:transform 1s var(--ease) .15s}
-.loader__logo{display:block;flex:none;white-space:nowrap;text-align:center;font-family:var(--disp);font-weight:600;font-size:clamp(1.4rem,7.6vw,3.6rem);line-height:1;letter-spacing:.2em;padding-left:.2em;animation:lg 1s ease both}
+.loader__logo{display:block;flex:none;white-space:nowrap;text-align:center;font-family:var(--disp);font-weight:600;font-size:clamp(1.4rem,7.6vw,3.6rem);line-height:1;letter-spacing:.2em;padding-left:.2em;animation:lg 1.3s var(--ease) .15s both}
 .loader__bar{position:absolute;bottom:42%;left:50%;width:7rem;height:1px;margin-left:-3.5rem;background:rgba(248,238,226,.25);overflow:hidden}
 .loader__bar::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:#e2c27a;transform:translateX(-100%);animation:ld 1.4s var(--ease) forwards}
 .loader.done{transform:translateY(-100%)}
 .loader{display:none}.js .loader{display:flex}
-@keyframes lg{from{opacity:0}to{opacity:1}}
+@keyframes lg{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
 @keyframes ld{to{transform:none}}
 
 /* Cabeçalho */
@@ -289,11 +289,11 @@ p,li,summary{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
 }
 
 /* TRAVA FINAL do logo de carregamento (fica por último de propósito):
-   uma linha só, centralizado, sem animar espaçamento */
+   uma linha só, centralizado, revelado da esquerda p/ direita */
 .loader .loader__logo{
   display:block!important;flex:none!important;
   white-space:nowrap!important;text-align:center!important;
   font-size:clamp(1.4rem,7.6vw,3.6rem)!important;
   letter-spacing:.2em!important;padding-left:.2em!important;
-  animation:lg 1s ease both!important;
+  animation:lg 1.3s cubic-bezier(.22,.8,.24,1) .15s both!important;
 }
